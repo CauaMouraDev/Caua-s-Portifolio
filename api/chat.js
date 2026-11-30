@@ -162,7 +162,9 @@ export default async function handler(req, res) {
       : status === 401 || status === 403 ? "O assistente está sem acesso ao serviço de IA no momento."
       : status === 402 ? "O assistente atingiu o limite de uso no momento."
       : "Não consegui responder agora. Tente novamente em instantes.";
-    send({ t: "error", v: msg });
+    // Código técnico do erro (ajuda a diagnosticar; não é exibido ao visitante)
+    const code = err?.error?.error?.type || err?.error?.type || err?.name || "";
+    send({ t: "error", v: msg, code: status ? `${status} ${code}`.trim() : code });
   } finally {
     res.end();
   }
