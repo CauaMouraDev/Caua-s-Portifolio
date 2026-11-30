@@ -94,11 +94,12 @@
   /* ---------------- Conteúdo estático (config) ---------------- */
   function renderStatic() {
     const p = CFG.profile;
-    $$('[data-bind="name"]').forEach((el) => (el.textContent = p.name));
+    $$('[data-bind="name"]').forEach((el) => (el.textContent = p.shortName || p.name));
+    $$('[data-bind="fullName"]').forEach((el) => (el.textContent = p.name));
     $('[data-bind="headline"]').textContent = p.headline;
     $("#status-chip").hidden = !p.available;
     $("#year").textContent = new Date().getFullYear();
-    document.title = `${p.name} — Portfólio`;
+    document.title = `${p.shortName || p.name} — Portfólio`;
 
     // Efeito de digitação
     const typed = $("#typed");
@@ -135,27 +136,77 @@
 
   function renderResume() {
     const r = CFG.resume;
+    const p = CFG.profile;
+    const ct = CFG.contact;
+    const statusBadge = (st) => st
+      ? `<span class="badge-status ${/curs|atual/i.test(st) ? "is-live" : ""}">${esc(st)}</span>` : "";
+
+    // Cabeçalho do currículo
+    $("#cv-title").textContent = p.roles?.[0] || "";
+    $("#cv-objective").textContent = r.objective || "";
+    const contact = [];
+    if (ct.email) contact.push(`<li>${ICON.mail}<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a></li>`);
+    if (p.location) contact.push(`<li>${ICON.pin}${esc(p.location)}</li>`);
+    if (ct.linkedin) contact.push(`<li>${ICON.linkedin}<a href="${esc(ct.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>`);
+    if (ct.github) contact.push(`<li>${ICON.github}<a href="${esc(ct.github)}" target="_blank" rel="noopener">${esc(ct.github.replace(/^https?:\/\//, ""))}</a></li>`);
+    $("#cv-contact").innerHTML = contact.join("");
+    const current = r.experience.find((x) => x.current) || r.experience[0];
+    const facts = [
+      current && ["Atualmente", `${current.role} · ${current.company}`],
+      r.education[0] && ["Graduação", `${r.education[0].course} · ${r.education[0].school}`],
+      ["Idiomas", r.languages.map((l) => l.name).join(", ")],
+      ["Certificados & prêmios", String((r.certifications?.length || 0) + (r.achievements?.length || 0))],
+    ].filter(Boolean);
+    $("#cv-facts").innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
     $("#cv-experience").innerHTML = r.experience.map((x) => `
       <li>
-        <div class="tl-head"><span class="tl-role">${esc(x.role)}</span><span class="tl-period">${esc(x.period)}</span></div>
+        <div class="tl-head"><span class="tl-role">${esc(x.role)}${x.current ? statusBadge("Atual") : ""}</span>${x.period ? `<span class="tl-period">${esc(x.period)}</span>` : ""}</div>
         <div class="tl-org">${esc(x.company)}${x.location ? ` · <span class="muted">${esc(x.location)}</span>` : ""}</div>
         ${x.bullets?.length ? `<ul>${x.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
         ${x.tags?.length ? `<div class="chips">${x.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
       </li>`).join("");
-    $("#cv-education").innerHTML = r.education.map((e) => `
+    const eduItem = (title, org, period, status) => `
       <li>
-        <div class="tl-head"><span class="tl-role">${esc(e.course)}</span><span class="tl-period">${esc(e.period)}</span></div>
-        <div class="tl-org">${esc(e.school)}</div>
-      </li>`).join("");
+        <div class="tl-head"><span class="tl-role">${esc(title)}${statusBadge(status)}</span></div>
+        <div class="tl-org">${esc(org)}</div>
+        ${period ? `<div class="tl-period">${esc(period)}</div>` : ""}
+      </li>`;
+    $("#cv-education").innerHTML = r.education.map((e) => eduItem(e.course, e.school, e.period, e.status)).join("");
+    $("#cv-courses").innerHTML = (r.courses || []).map((e) => eduItem(e.name, e.school, e.period, e.status)).join("");
+    if (!r.courses?.length) $("#cv-courses").previousElementSibling.hidden = true;
+
+    const MEDAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l-2.5 6h-3z"/><circle cx="12" cy="15" r="6"/><path d="M12 12l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L11 14z"/></svg>';
+    $("#cv-achievements").innerHTML = (r.achievements || []).map((a) => `
+      <article class="medal medal-${esc(a.medal || "gold")}">
+        <span class="medal-icon">${MEDAL}</span>
+        <div><strong>${esc(a.title)}</strong><span>${esc(a.event)}</span></div>
+        <span class="medal-year mono">${esc(a.year || "")}</span>
+      </article>`).join("");
+    if (!r.achievements?.length) $("#cv-achievements").previousElementSibling.hidden = true;
+
     if (r.certifications?.length) {
       $("#cv-certs").innerHTML = r.certifications.map((c) => `
-        <li><span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}<br><small>${esc(c.issuer)}</small></span><small>${esc(c.year)}</small></li>`).join("");
+        <li>
+          <span class="cert-check" aria-hidden="true">✓</span>
+          <span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}
+          <small>${esc(c.issuer || "")}${c.year ? ` · ${esc(c.year)}` : ""}</small></span>
+        </li>`).join("");
     } else {
       $("#cv-cert-wrap").hidden = true;
     }
     $("#cv-skills").innerHTML = Object.entries(r.skills).map(([g, list]) => `
       <div class="skill-group"><h4>${esc(g)}</h4><div class="chips">${list.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div></div>`).join("");
-    $("#cv-languages").innerHTML = r.languages.map((l) => `<li><span>${esc(l.name)}</span><span>${esc(l.level)}</span></li>`).join("");
+    $("#cv-languages").innerHTML = r.languages.map((l) => `
+      <li>
+        <span>${esc(l.name)}</span>
+        <span class="lvl"><span class="lvl-text">${esc(l.level)}</span>${l.score
+          ? `<span class="meter" role="img" aria-label="nível ${l.score} de 4">${[1, 2, 3, 4].map((i) => `<i class="${i <= l.score ? "on" : ""}"></i>`).join("")}</span>`
+          : ""}</span>
+      </li>`).join("");
+    const prefs = $("#cv-prefs");
+    if (r.preferences?.length) prefs.innerHTML = r.preferences.map((x) => `<li>${esc(x)}</li>`).join("");
+    else prefs.closest(".card").hidden = true;
 
     // Botões de PDF: usa o arquivo se existir; senão, imprime a seção
     const pdfBtn = $("#cv-pdf");
@@ -169,11 +220,12 @@
       fetch(CFG.resumePdf, { method: "HEAD" })
         .then((res) => {
           if (!res.ok) throw 0;
+          pdfBtn.hidden = false;
           [pdfBtn, heroBtn].forEach((b) => { b.href = CFG.resumePdf; b.setAttribute("download", ""); });
         })
-        .catch(() => { usePrint(pdfBtn); usePrint(heroBtn); pdfBtn.hidden = true; });
+        .catch(() => usePrint(heroBtn));
     } else {
-      usePrint(pdfBtn); usePrint(heroBtn); pdfBtn.hidden = true;
+      usePrint(heroBtn);
     }
     $("#cv-print").addEventListener("click", () => window.print());
   }

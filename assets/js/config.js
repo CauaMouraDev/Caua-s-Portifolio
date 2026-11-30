@@ -11,84 +11,109 @@ window.PORTFOLIO_CONFIG = {
   githubUser: "CauaMouraDev",
 
   profile: {
-    name: "Cauã Moura",
+    name: "Cauã Almeida Moura",
+    shortName: "Cauã Moura",
     // Frases que alternam no topo da página
     roles: [
-      "Desenvolvedor de Software",
-      "Full Stack Developer",
-      "Construindo produtos com código limpo",
+      "Estudante de Engenharia de Software · FIAP",
+      "Jovem Aprendiz na SulAmérica",
+      "Técnico em Informática · IFSP",
+      "Python · JavaScript · Power BI",
     ],
     headline:
-      "Transformo ideias em software que resolve problemas reais — do back-end à interface.", // TODO
-    location: "Brasil", // TODO: cidade/estado
+      "Técnico em Informática pelo IFSP e estudante de Engenharia de Software na FIAP. Interessado em programação, dados, inteligência artificial e finanças.",
+    location: "Barra Funda, São Paulo – SP",
     available: true, // mostra o selo "Disponível para oportunidades"
     // Deixe vazio para usar o avatar do GitHub
     avatar: "",
   },
 
   about: [
-    // TODO: escreva 1–3 parágrafos sobre você
-    "Sou desenvolvedor apaixonado por tecnologia, aprendizado contínuo e por construir soluções que fazem diferença no dia a dia das pessoas.",
-    "Gosto de trabalhar em todo o ciclo do produto: entender o problema, modelar os dados, escrever código testável e entregar uma experiência agradável para quem usa.",
+    "Sou o Cauã, técnico em Informática formado pelo Instituto Federal de São Paulo e estudante de Engenharia de Software na FIAP. Hoje sou Jovem Aprendiz na SulAmérica.",
+    "Gosto de programar em Python, HTML, CSS e JavaScript e de transformar dados em decisões com Power BI e Excel. Tenho interesse em inteligência artificial, blockchain e finanças. Fui medalhista de prata na Olimpíada do Tesouro Direto de Educação Financeira (OLITEF 2025).",
+    "Busco oportunidades de estágio em Tecnologia da Informação ou na área financeira, onde eu possa aprender, contribuir e crescer.",
   ],
 
   contact: {
-    email: "", // TODO: seu e-mail profissional
+    email: "hdfserr.moura@gmail.com",
     linkedin: "", // TODO: https://www.linkedin.com/in/seu-perfil
     github: "https://github.com/CauaMouraDev",
     whatsapp: "", // opcional: https://wa.me/55XXXXXXXXXXX
   },
 
-  // Coloque seu PDF em assets/curriculo.pdf (ou ajuste o caminho).
-  // Se não existir, o botão gera um PDF a partir da seção Currículo (imprimir).
-  resumePdf: "assets/curriculo.pdf",
+  // Caminho de um PDF para download. Deixe vazio para o botão gerar um PDF
+  // limpo a partir da seção Currículo (sem telefone/endereço completo).
+  resumePdf: "",
 
   resume: {
-    // TODO: substitua pelas suas experiências reais
+    objective:
+      "Estágio em Informática/T.I. ou na área financeira, ou posição de Técnico em Informática/T.I.",
     experience: [
       {
-        role: "Desenvolvedor de Software",
-        company: "Nome da Empresa",
-        period: "2024 — Atual",
-        location: "Remoto",
-        bullets: [
-          "Descreva uma conquista com impacto mensurável (ex.: reduzi o tempo de resposta da API em 40%).",
-          "Tecnologias, responsabilidades e resultados principais.",
-        ],
-        tags: ["JavaScript", "Node.js", "SQL"],
+        role: "Jovem Aprendiz",
+        company: "SulAmérica",
+        period: "jul. 2026 — atual",
+        location: "São Paulo – SP",
+        current: true,
+        bullets: [],
+        tags: [],
       },
       {
-        role: "Projetos Pessoais & Freelance",
-        company: "Autônomo",
-        period: "2022 — 2024",
-        location: "Brasil",
+        role: "Coleta seletiva de resíduos",
+        company: "Condomínio residencial",
+        period: "",
+        location: "São Paulo – SP",
         bullets: [
-          "Desenvolvimento de aplicações web completas publicadas no GitHub.",
-          "Contato direto com clientes, levantamento de requisitos e entrega contínua.",
+          "Trabalho de coleta seletiva de resíduos domésticos em condomínio residencial.",
         ],
-        tags: ["React", "Python", "Git"],
+        tags: [],
       },
     ],
     education: [
       {
-        course: "Curso / Graduação", // TODO
-        school: "Instituição de Ensino",
-        period: "2022 — 2026",
+        course: "Engenharia de Software",
+        school: "FIAP",
+        period: "Previsão de conclusão: dez. 2030",
+        status: "Cursando",
+      },
+      {
+        course: "Ensino Médio Integrado ao Técnico em Informática",
+        school: "Instituto Federal de São Paulo (IFSP)",
+        period: "Concluído em dez. 2025",
+        status: "Concluído",
       },
     ],
+    courses: [
+      { name: "Inglês Avançado", school: "Howzit", period: "Previsão: dez. 2026", status: "Cursando" },
+      { name: "Excel Avançado", school: "SENAI", period: "abr. 2025", status: "Concluído" },
+    ],
+    achievements: [
+      { title: "Medalha de Prata", event: "OLITEF — Olimpíada do Tesouro Direto de Educação Financeira", year: "2025", medal: "silver" },
+      { title: "Medalha de Bronze", event: "Olimpíada Canguru de Matemática", year: "2017", medal: "bronze" },
+    ],
     certifications: [
-      // TODO: { name: "Nome do certificado", issuer: "Emissor", year: "2025", url: "" }
+      { name: "Jornada Full Stack", issuer: "Hashtag Treinamentos" },
+      { name: "Jornada Inteligência Artificial", issuer: "Hashtag Treinamentos" },
+      { name: "Intensivo em Power BI", issuer: "Hashtag Treinamentos" },
+      { name: "Excel Avançado", issuer: "SENAI", year: "2025" },
+      { name: "Desvendando Blockchain", issuer: "SENAI" },
+      { name: "Proficiency English & Linguistic", issuer: "Certificados de proficiência" },
     ],
     skills: {
-      // Agrupamentos livres — edite à vontade
-      "Linguagens": ["JavaScript", "TypeScript", "Python", "Java", "SQL"],
-      "Front-end": ["React", "HTML", "CSS", "Tailwind"],
-      "Back-end": ["Node.js", "Express", "APIs REST"],
-      "Ferramentas": ["Git", "GitHub Actions", "Docker", "Linux"],
+      "Programação": ["Python", "JavaScript", "HTML", "CSS", "Lógica de programação"],
+      "Dados & produtividade": ["Power BI", "Excel Avançado", "Pacote Office", "Canva"],
+      "Áreas de interesse": ["Inteligência Artificial", "Blockchain", "Finanças e Investimentos", "Mecânica e Manutenção de Aeronaves"],
     },
+    // score de 1 a 4 (exibido como barrinhas)
     languages: [
-      { name: "Português", level: "Nativo" },
-      { name: "Inglês", level: "Intermediário" }, // TODO
+      { name: "Português", level: "Nativo", score: 4 },
+      { name: "Inglês", level: "Avançado", score: 3 },
+      { name: "Espanhol", level: "Básico", score: 1 },
+    ],
+    preferences: [
+      "Preferência pela região de São Paulo – SP",
+      "Aceito trabalhar em cidades próximas",
+      "Disponibilidade para viagens de trabalho",
     ],
   },
 

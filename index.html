@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cauã Moura — Portfólio</title>
-  <meta name="description" content="Portfólio de Cauã Moura: currículo, principais projetos no GitHub, linguagens mais usadas e atividade de desenvolvimento." />
+  <meta name="description" content="Cauã Almeida Moura — estudante de Engenharia de Software (FIAP), técnico em Informática (IFSP) e Jovem Aprendiz na SulAmérica. Currículo, projetos, linguagens e atividade no GitHub." />
   <meta property="og:title" content="Cauã Moura — Portfólio" />
   <meta property="og:description" content="Currículo, projetos, linguagens e atividade no GitHub." />
   <meta property="og:type" content="website" />
@@ -199,19 +199,39 @@
         <span class="section-index mono">05</span>
         <h2>Currículo</h2>
         <div class="cv-actions">
-          <a class="btn btn-primary" id="cv-pdf" href="#" target="_blank" rel="noopener">Baixar PDF</a>
-          <button class="btn btn-ghost" id="cv-print" type="button">Imprimir / Salvar como PDF</button>
+          <a class="btn btn-primary" id="cv-pdf" href="#" target="_blank" rel="noopener" hidden>Baixar PDF</a>
+          <button class="btn btn-ghost" id="cv-print" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Salvar como PDF</button>
         </div>
       </div>
+      <div class="cv-hero card reveal">
+        <div class="cv-id">
+          <span class="cv-monogram">CM</span>
+          <div>
+            <h3 class="cv-name" data-bind="fullName">Cauã Almeida Moura</h3>
+            <p class="cv-title" id="cv-title"></p>
+            <ul class="cv-contact" id="cv-contact"></ul>
+          </div>
+        </div>
+        <div class="cv-objective">
+          <span class="cv-label mono">Objetivo</span>
+          <p id="cv-objective"></p>
+        </div>
+        <dl class="cv-facts" id="cv-facts"></dl>
+      </div>
+
       <div class="cv">
         <div class="cv-main">
           <h3 class="cv-heading">Experiência</h3>
           <ol class="timeline" id="cv-experience"></ol>
-          <h3 class="cv-heading">Formação</h3>
+          <h3 class="cv-heading">Formação acadêmica</h3>
           <ol class="timeline" id="cv-education"></ol>
+          <h3 class="cv-heading">Cursos complementares</h3>
+          <ol class="timeline" id="cv-courses"></ol>
+          <h3 class="cv-heading">Prêmios &amp; conquistas</h3>
+          <div class="medals" id="cv-achievements"></div>
           <div id="cv-cert-wrap">
             <h3 class="cv-heading">Certificações</h3>
-            <ul class="cert-list" id="cv-certs"></ul>
+            <ul class="cert-grid" id="cv-certs"></ul>
           </div>
         </div>
         <aside class="cv-side">
@@ -222,6 +242,10 @@
           <div class="card">
             <h3 class="card-title">Idiomas</h3>
             <ul class="lang-levels" id="cv-languages"></ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Disponibilidade</h3>
+            <ul class="pref-list" id="cv-prefs"></ul>
           </div>
         </aside>
       </div>
