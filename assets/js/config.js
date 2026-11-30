@@ -36,7 +36,7 @@ window.PORTFOLIO_CONFIG = {
 
   contact: {
     email: "cauaalmeidamoura@gmail.com",
-    linkedin: "https://www.linkedin.com/in/cau%C3%A3-almeida-moura-08a48b368"
+    linkedin: "https://www.linkedin.com/in/cau%C3%A3-almeida-moura-08a48b368",
     github: "https://github.com/CauaMouraDev",
     whatsapp: "", // opcional: https://wa.me/55XXXXXXXXXXX
   },
