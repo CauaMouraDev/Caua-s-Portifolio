@@ -25,7 +25,7 @@ window.PORTFOLIO_CONFIG = {
       "Técnico em Informática pelo IFSP, estudante de Engenharia de Software na FIAP e aprendiz na Bayer, criando automações com IA para o contencioso tributário.",
     location: "Barra Funda, São Paulo – SP",
     available: true, // mostra o selo de status no topo
-    statusText: "Aprendiz na Bayer · rumo ao estágio",
+    statusText: "Disponível para oportunidades",
     // Deixe vazio para usar o avatar do GitHub
     avatar: "",
   },
