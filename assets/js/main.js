@@ -239,6 +239,7 @@
     if (c.linkedin) links.push(`<a class="btn btn-ghost" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${ICON.linkedin}LinkedIn</a>`);
     if (c.github) links.push(`<a class="btn btn-ghost" href="${esc(c.github)}" target="_blank" rel="noopener">${ICON.github}GitHub</a>`);
     if (c.whatsapp) links.push(`<a class="btn btn-ghost" href="${esc(c.whatsapp)}" target="_blank" rel="noopener">${ICON.chat}WhatsApp</a>`);
+    links.push(`<a class="btn btn-ghost" href="/chat">✦ Falar com meu assistente IA</a>`);
     $("#contact-links").innerHTML = links.join("");
     $("#copy-email")?.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(c.email); toast("E-mail copiado!"); }
@@ -533,6 +534,7 @@
       { label: "Baixar / imprimir currículo", hint: "ação", run: () => $("#cv-download").click() },
       { label: "Alternar tema claro/escuro", hint: "ação", run: () => $("#theme-toggle").click() },
       ...(CFG.contact.email ? [{ label: "Copiar e-mail", hint: "ação", run: () => navigator.clipboard?.writeText(CFG.contact.email).then(() => toast("E-mail copiado!")) }] : []),
+      { label: "Conversar com o assistente de IA", hint: "página", run: () => (location.href = "/chat") },
       { label: "Abrir perfil no GitHub", hint: "link", run: () => open(CFG.contact.github, "_blank", "noopener") },
       ...paletteRepos.map((r) => ({ label: r.name, hint: r.language || "repo", run: () => open(r.url, "_blank", "noopener") })),
     ];

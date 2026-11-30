@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <title>Assistente IA — Cauã Moura</title>
+  <meta name="description" content="Converse com o assistente de IA do portfólio de Cauã Almeida Moura: experiência, projetos, competências e contato para vagas." />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23257de0'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='white'%3ECM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130g" />
+  <link rel="stylesheet" href="assets/css/chat.css?v=20261130g" />
+  <script>
+    try {
+      const t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body class="chat-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="Voltar ao portfólio">
+      <span class="brand-mark">CM</span>
+      <span class="brand-name">Cauã Moura</span>
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="/#projetos">Projetos</a>
+      <a href="/#curriculo">Currículo</a>
+      <a href="/chat" class="active" aria-current="page">Assistente IA</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="kbd-btn" href="/"><span>← Portfólio</span></a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="chat-layout container">
+    <aside class="chat-aside card">
+      <div class="aside-id">
+        <img src="https://github.com/CauaMouraDev.png" alt="" width="72" height="72" class="aside-avatar" />
+        <div>
+          <h1 class="aside-name">Cauã Almeida Moura</h1>
+          <p class="aside-role" id="aside-role"></p>
+        </div>
+      </div>
+      <ul class="aside-facts" id="aside-facts"></ul>
+      <div class="aside-links" id="aside-links"></div>
+      <p class="aside-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>
+        O assistente responde com base no currículo e nos projetos públicos. Dados pessoais e informações confidenciais não são compartilhados.
+      </p>
+    </aside>
+
+    <section class="chat-panel card" aria-label="Conversa com o assistente">
+      <header class="chat-head">
+        <div class="bot-id">
+          <span class="bot-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v3M8 21h8M5 9h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/></svg>
+          </span>
+          <div>
+            <strong>Assistente do Cauã</strong>
+            <span class="bot-status"><i></i> Online · responde em segundos</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="clear-chat" type="button" title="Nova conversa" aria-label="Nova conversa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <h2>Olá! 👋 Sou o assistente de IA do Cauã.</h2>
+          <p>Posso contar sobre a experiência, os projetos e as competências dele, ver se o perfil combina com a sua vaga ou preparar uma mensagem para você falar direto com ele.</p>
+          <div class="suggestions" id="suggestions">
+            <button type="button">Qual é a experiência profissional do Cauã?</button>
+            <button type="button">Quais tecnologias ele domina?</button>
+            <button type="button">Ele tem experiência com IA e automação?</button>
+            <button type="button">Tenho uma vaga de estágio. O perfil combina?</button>
+            <button type="button">Quero entrar em contato com ele</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <label for="chat-input" class="sr-only">Sua mensagem</label>
+        <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Pergunte sobre o Cauã ou descreva sua vaga…" autocomplete="off"></textarea>
+        <button class="send-btn" id="send-btn" type="submit" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="chat-foot">Respostas geradas por IA podem conter imprecisões. Confirme detalhes importantes diretamente com o Cauã.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js?v=20261130g"></script>
+  <script src="assets/js/chat.js?v=20261130g"></script>
+</body>
+</html>

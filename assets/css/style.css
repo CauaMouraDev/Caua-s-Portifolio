@@ -603,3 +603,8 @@ kbd { font: 600 11px var(--font-mono); padding: 2px 5px; border-radius: 5px; bor
   .cv-side .card { border: 1px solid #ddd; padding: 10pt; border-radius: 8pt; }
   @page { margin: 14mm; }
 }
+
+/* Atalhos para o assistente de IA */
+.nav-links a.nav-ai { color: var(--accent); }
+.btn-ai { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn-ai svg { fill: none; stroke: var(--accent); }

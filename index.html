@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130f" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130g" />
   <script>
     // Aplica o tema salvo antes de renderizar (evita "piscar")
     document.documentElement.classList.add("js");
@@ -43,6 +43,7 @@
       <a href="#projetos">Projetos</a>
       <a href="#curriculo">Currículo</a>
       <a href="#contato">Contato</a>
+      <a href="/chat" class="nav-ai">✦ Assistente IA</a>
     </nav>
     <div class="nav-actions">
       <button class="kbd-btn" id="open-palette" type="button" aria-label="Abrir paleta de comandos">
@@ -70,6 +71,10 @@
           <a class="btn btn-primary" id="cv-download" href="#curriculo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
             Baixar currículo
+          </a>
+          <a class="btn btn-ghost btn-ai" href="/chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            Pergunte à minha IA
           </a>
           <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
         </div>
@@ -287,8 +292,8 @@
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=20261130f"></script>
-  <script src="assets/js/github.js?v=20261130f"></script>
-  <script src="assets/js/main.js?v=20261130f"></script>
+  <script src="assets/js/config.js?v=20261130g"></script>
+  <script src="assets/js/github.js?v=20261130g"></script>
+  <script src="assets/js/main.js?v=20261130g"></script>
 </body>
 </html>

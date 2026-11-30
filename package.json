@@ -7,5 +7,10 @@
     "dev": "vercel dev",
     "data": "node scripts/fetch-github-data.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
 }
