@@ -16,7 +16,7 @@ window.PORTFOLIO_CONFIG = {
     // Frases que alternam no topo da página
     roles: [
       "Estudante de Engenharia de Software · FIAP",
-      "Jovem Aprendiz na SulAmérica",
+      "Assistente de Análise de Processos Médicos · SulAmérica",
       "Técnico em Informática · IFSP",
       "Python · JavaScript · Power BI",
     ],
@@ -29,14 +29,14 @@ window.PORTFOLIO_CONFIG = {
   },
 
   about: [
-    "Sou o Cauã, técnico em Informática formado pelo Instituto Federal de São Paulo e estudante de Engenharia de Software na FIAP. Hoje sou Jovem Aprendiz na SulAmérica.",
+    "Sou o Cauã, técnico em Informática formado pelo Instituto Federal de São Paulo e estudante de Engenharia de Software na FIAP. Hoje sou Jovem Aprendiz na SulAmérica, atuando como assistente de análise de processos médicos.",
     "Gosto de programar em Python, HTML, CSS e JavaScript e de transformar dados em decisões com Power BI e Excel. Tenho interesse em inteligência artificial, blockchain e finanças. Fui medalhista de prata na Olimpíada do Tesouro Direto de Educação Financeira (OLITEF 2025).",
     "Busco oportunidades de estágio em Tecnologia da Informação ou na área financeira, onde eu possa aprender, contribuir e crescer.",
   ],
 
   contact: {
-    email: "hdfserr.moura@gmail.com",
-    linkedin: "", // TODO: https://www.linkedin.com/in/seu-perfil
+    email: "cauaalmeidamoura@gmail.com",
+    linkedin: "https://www.linkedin.com/in/cau%C3%A3-almeida-moura-08a48b368"
     github: "https://github.com/CauaMouraDev",
     whatsapp: "", // opcional: https://wa.me/55XXXXXXXXXXX
   },
@@ -50,12 +50,14 @@ window.PORTFOLIO_CONFIG = {
       "Estágio em Informática/T.I. ou na área financeira, ou posição de Técnico em Informática/T.I.",
     experience: [
       {
-        role: "Jovem Aprendiz",
+        role: "Jovem Aprendiz — Assistente de Análise de Processos Médicos",
         company: "SulAmérica",
         period: "jul. 2026 — atual",
         location: "São Paulo – SP",
         current: true,
-        bullets: [],
+        bullets: [
+          "Atuação como assistente na análise de processos médicos.",
+        ],
         tags: [],
       },
       {
