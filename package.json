@@ -1,0 +1,11 @@
+{
+  "name": "caua-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Portfólio de Cauã Moura — site estático + função serverless na Vercel",
+  "scripts": {
+    "dev": "vercel dev",
+    "data": "node scripts/fetch-github-data.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

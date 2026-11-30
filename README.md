@@ -16,24 +16,46 @@ Todo o conteúdo fica em **`assets/js/config.js`**. Troque os campos marcados co
 - Para escolher os projetos em destaque, preencha `projects.featured` com os nomes dos repositórios.
 - Adicione *topics* e uma *homepage* nos seus repositórios do GitHub: eles aparecem nos cards.
 
-## Publicar no GitHub Pages
+## Deploy na Vercel
 
-1. Envie para a branch `main`.
-2. No repositório, abra **Settings → Pages → Build and deployment → Source** e escolha **GitHub Actions**.
-3. O workflow `.github/workflows/deploy.yml` gera `data/github.json` e publica o site. Ele roda a cada push, todo dia de madrugada e também manualmente.
+1. Acesse https://vercel.com/new e importe o repositório `CauaMouraDev/Caua-s-Portifolio`.
+2. Framework Preset: **Other**. Deixe Build Command e Output Directory vazios.
+3. Em **Environment Variables**, adicione:
+   - `GITHUB_TOKEN`: token pessoal do GitHub (*classic*, escopo `read:user`), criado em https://github.com/settings/tokens. Ele também permite contar as contribuições privadas.
+   - `GH_USER` (opcional): `CauaMouraDev`.
+4. Clique em **Deploy**. A cada push na branch principal, a Vercel publica de novo automaticamente.
 
-**Opcional:** para contar também as contribuições em repositórios privados, crie um token pessoal (classic, escopo `read:user`). Salve-o como secret `GH_STATS_TOKEN` em **Settings → Secrets and variables → Actions**.
+Os dados do GitHub vêm da função serverless `api/github.js` (`/api/github`), com cache de 6 horas na CDN da Vercel. Assim, o site fica sempre atualizado sem estourar o limite da API.
 
-Se `data/github.json` não existir, o site busca os dados ao vivo pela API pública do GitHub, com cache de 1 hora no navegador.
+Sem o token, o site continua funcionando: ele busca os dados ao vivo pela API pública do GitHub, com cache de 1 hora no navegador.
 
 ## Rodar localmente
+
+```bash
+npx vercel dev
+```
+
+Ou, só a parte estática:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Abra http://localhost:8000. Para gerar os dados localmente:
+Para gerar `data/github.json` localmente:
 
 ```bash
-GITHUB_TOKEN=seu_token GH_USER=CauaMouraDev node scripts/fetch-github-data.mjs
+GITHUB_TOKEN=seu_token node scripts/fetch-github-data.mjs
+```
+
+## Estrutura
+
+```
+index.html              página
+assets/css/style.css    estilos (tema claro/escuro, impressão)
+assets/js/config.js     ← seu conteúdo (currículo, contatos, destaques)
+assets/js/github.js     carregamento de dados e métricas
+assets/js/main.js       renderização e interações
+api/github.js           função serverless da Vercel
+lib/github-data.js      consulta GraphQL ao GitHub
+vercel.json             configuração da Vercel
 ```

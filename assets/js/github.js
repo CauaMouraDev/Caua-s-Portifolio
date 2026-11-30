@@ -1,7 +1,8 @@
 /**
  * Camada de dados: carrega os dados do GitHub e calcula as métricas.
- * 1) data/github.json (gerado diariamente pela GitHub Action) — preferido
- * 2) API pública REST do GitHub + API pública de contribuições — fallback
+ * 1) /api/github (função serverless na Vercel, com cache) — preferido
+ * 2) data/github.json (gerado localmente pelo script, opcional)
+ * 3) API pública REST do GitHub + API pública de contribuições — fallback
  */
 (function () {
   const CACHE_KEY = "gh-portfolio-cache-v1";
@@ -22,8 +23,8 @@
     return res.json();
   }
 
-  async function loadSnapshot() {
-    const res = await fetch("data/github.json", { cache: "no-cache" });
+  async function loadSnapshot(url) {
+    const res = await fetch(url, { cache: "no-cache" });
     if (!res.ok) throw new Error("sem snapshot");
     const data = await res.json();
     if (!data || !Array.isArray(data.repos)) throw new Error("snapshot inválido");
@@ -104,11 +105,11 @@
   }
 
   async function load(user) {
-    try {
-      return await loadSnapshot();
-    } catch {
-      return await loadLive(user);
+    // 1) função serverless da Vercel  2) arquivo estático  3) API pública
+    for (const url of ["/api/github", "data/github.json"]) {
+      try { return await loadSnapshot(url); } catch { /* tenta o próximo */ }
     }
+    return await loadLive(user);
   }
 
   /* ---------------- Métricas ---------------- */
