@@ -16,12 +16,13 @@ window.PORTFOLIO_CONFIG = {
     // Frases que alternam no topo da página
     roles: [
       "Estudante de Engenharia de Software · FIAP",
-      "Assistente de Análise de Processos Médicos · SulAmérica",
+      "Aprendiz na Bayer · Contencioso Tributário",
+      "Automação de processos com IA",
       "Técnico em Informática · IFSP",
       "Python · JavaScript · Power BI",
     ],
     headline:
-      "Técnico em Informática pelo IFSP e estudante de Engenharia de Software na FIAP. Interessado em programação, dados, inteligência artificial e finanças.",
+      "Técnico em Informática pelo IFSP, estudante de Engenharia de Software na FIAP e aprendiz na Bayer, criando automações com IA para o contencioso tributário.",
     location: "Barra Funda, São Paulo – SP",
     available: true, // mostra o selo "Disponível para oportunidades"
     // Deixe vazio para usar o avatar do GitHub
@@ -29,7 +30,7 @@ window.PORTFOLIO_CONFIG = {
   },
 
   about: [
-    "Sou o Cauã, técnico em Informática formado pelo Instituto Federal de São Paulo e estudante de Engenharia de Software na FIAP. Hoje sou Jovem Aprendiz na SulAmérica, atuando como assistente de análise de processos médicos.",
+    "Sou o Cauã, técnico em Informática formado pelo Instituto Federal de São Paulo e estudante de Engenharia de Software na FIAP. Hoje sou aprendiz na Bayer S.A., no setor de contencioso tributário, onde crio e automatizo processos com soluções de inteligência artificial.",
     "Gosto de programar em Python, HTML, CSS e JavaScript e de transformar dados em decisões com Power BI e Excel. Tenho interesse em inteligência artificial, blockchain e finanças. Fui medalhista de prata na Olimpíada do Tesouro Direto de Educação Financeira (OLITEF 2025).",
     "Busco oportunidades de estágio em Tecnologia da Informação ou na área financeira, onde eu possa aprender, contribuir e crescer.",
   ],
@@ -50,11 +51,21 @@ window.PORTFOLIO_CONFIG = {
       "Estágio em Informática/T.I. ou na área financeira, ou posição de Técnico em Informática/T.I.",
     experience: [
       {
+        role: "Aprendiz — Contencioso Tributário",
+        company: "Bayer S.A.",
+        period: "",
+        location: "",
+        current: true,
+        bullets: [
+          "Criação e automação de processos do setor de contencioso tributário com soluções de inteligência artificial.",
+        ],
+        tags: ["Inteligência Artificial", "Automação de processos", "Contencioso tributário"],
+      },
+      {
         role: "Jovem Aprendiz — Assistente de Análise de Processos Médicos",
         company: "SulAmérica",
-        period: "jul. 2026 — atual",
+        period: "jul. 2026",
         location: "São Paulo – SP",
-        current: true,
         bullets: [
           "Atuação como assistente na análise de processos médicos.",
         ],
@@ -103,7 +114,7 @@ window.PORTFOLIO_CONFIG = {
     ],
     skills: {
       "Programação": ["Python", "JavaScript", "HTML", "CSS", "Lógica de programação"],
-      "Dados & produtividade": ["Power BI", "Excel Avançado", "Pacote Office", "Canva"],
+      "Dados & produtividade": ["Automação com IA", "Power BI", "Excel Avançado", "Pacote Office", "Canva"],
       "Áreas de interesse": ["Inteligência Artificial", "Blockchain", "Finanças e Investimentos", "Mecânica e Manutenção de Aeronaves"],
     },
     // score de 1 a 4 (exibido como barrinhas)
