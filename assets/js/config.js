@@ -65,7 +65,7 @@ window.PORTFOLIO_CONFIG = {
       {
         role: "Jovem Aprendiz — Assistente de Análise de Processos Médicos",
         company: "SulAmérica",
-        period: "jul. 2026",
+        period: "jul. — out. 2026",
         location: "São Paulo – SP",
         bullets: [
           "Atuação como assistente na análise de processos médicos.",
