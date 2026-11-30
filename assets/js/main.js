@@ -583,10 +583,15 @@
   }
 
   /* ---------------- Inicialização ---------------- */
+  function safe(fn, label) {
+    try { fn(); } catch (err) { console.error(`[portfolio] falha em ${label}:`, err); }
+  }
+
   async function init() {
-    renderStatic();
-    setupPalette();
-    setupScroll();
+    window.__portfolioReady = true;
+    safe(setupScroll, "animações");
+    safe(renderStatic, "conteúdo");
+    safe(setupPalette, "paleta de comandos");
     try {
       const data = await GH.load(CFG.githubUser);
       const langs = GH.languageStats(data.repos.filter((r) => !r.fork));

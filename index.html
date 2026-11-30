@@ -13,13 +13,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130b" />
   <script>
     // Aplica o tema salvo antes de renderizar (evita "piscar")
+    document.documentElement.classList.add("js");
     try {
       const t = localStorage.getItem("theme");
       if (t) document.documentElement.dataset.theme = t;
     } catch (e) {}
+    // Segurança: se algum script falhar, mostra o conteúdo mesmo assim
+    setTimeout(function () {
+      if (!window.__portfolioReady) document.documentElement.classList.remove("js");
+    }, 2500);
   </script>
 </head>
 <body>
@@ -282,8 +287,8 @@
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/github.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/config.js?v=20261130b"></script>
+  <script src="assets/js/github.js?v=20261130b"></script>
+  <script src="assets/js/main.js?v=20261130b"></script>
 </body>
 </html>
