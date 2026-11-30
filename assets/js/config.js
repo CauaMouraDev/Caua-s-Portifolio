@@ -24,7 +24,8 @@ window.PORTFOLIO_CONFIG = {
     headline:
       "Técnico em Informática pelo IFSP, estudante de Engenharia de Software na FIAP e aprendiz na Bayer, criando automações com IA para o contencioso tributário.",
     location: "Barra Funda, São Paulo – SP",
-    available: true, // mostra o selo "Disponível para oportunidades"
+    available: true, // mostra o selo de status no topo
+    statusText: "Aprendiz na Bayer · rumo ao estágio",
     // Deixe vazio para usar o avatar do GitHub
     avatar: "",
   },
@@ -32,7 +33,7 @@ window.PORTFOLIO_CONFIG = {
   about: [
     "Sou o Cauã, técnico em Informática formado pelo Instituto Federal de São Paulo e estudante de Engenharia de Software na FIAP. Hoje sou aprendiz na Bayer S.A., no setor de contencioso tributário, onde crio e automatizo processos com soluções de inteligência artificial.",
     "Gosto de programar em Python, HTML, CSS e JavaScript e de transformar dados em decisões com Power BI e Excel. Tenho interesse em inteligência artificial, blockchain e finanças. Fui medalhista de prata na Olimpíada do Tesouro Direto de Educação Financeira (OLITEF 2025).",
-    "Busco oportunidades de estágio em Tecnologia da Informação ou na área financeira, onde eu possa aprender, contribuir e crescer.",
+    "Meu objetivo é seguir na Bayer como estagiário, continuando a aprender, contribuir e crescer com tecnologia aplicada ao negócio.",
   ],
 
   contact: {
@@ -48,12 +49,12 @@ window.PORTFOLIO_CONFIG = {
 
   resume: {
     objective:
-      "Estágio em Informática/T.I. ou na área financeira, ou posição de Técnico em Informática/T.I.",
+      "Seguir na Bayer S.A. como estagiário, dando continuidade à criação e automação de processos com inteligência artificial no contencioso tributário.",
     experience: [
       {
         role: "Aprendiz — Contencioso Tributário",
         company: "Bayer S.A.",
-        period: "",
+        period: "nov. 2026 — atual",
         location: "",
         current: true,
         bullets: [

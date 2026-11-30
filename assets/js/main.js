@@ -98,6 +98,7 @@
     $$('[data-bind="fullName"]').forEach((el) => (el.textContent = p.name));
     $('[data-bind="headline"]').textContent = p.headline;
     $("#status-chip").hidden = !p.available;
+    if (p.statusText) $("#status-text").textContent = p.statusText;
     $("#year").textContent = new Date().getFullYear();
     document.title = `${p.shortName || p.name} — Portfólio`;
 
