@@ -618,5 +618,9 @@ kbd { font: 600 11px var(--font-mono); padding: 2px 5px; border-radius: 5px; bor
 .cert-link:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .medal { grid-template-columns: auto 1fr auto; }
 .medal-link { grid-column: 2 / -1; margin-top: 0; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cert-actions .cert-link { margin-top: 0; }
+.cert-dl svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media print { .cert-actions { display: none; } }
 .medal-merit .medal-icon { color: #1b4f9c; background: linear-gradient(135deg, #dbe9ff, #8db6f2); }
 @media print { .cert-link { display: none; } }

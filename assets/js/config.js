@@ -9,6 +9,8 @@
 window.PORTFOLIO_CONFIG = {
   // Usuário do GitHub de onde vêm projetos, linguagens e atividade
   githubUser: "CauaMouraDev",
+  // Endereço público do site (usado em links absolutos, ex.: assistente de IA)
+  siteUrl: "https://caua-portifolio.vercel.app",
 
   profile: {
     name: "Cauã Almeida Moura",
@@ -99,25 +101,25 @@ window.PORTFOLIO_CONFIG = {
     ],
     courses: [
       { name: "Inglês Avançado", school: "Howzit", period: "Previsão: dez. 2026", status: "Cursando" },
-      { name: "Excel Avançado", school: "SENAI", period: "abr. 2025", status: "Concluído" },
+      { name: "Excel Avançado", school: "SENAI", period: "abr. 2025", status: "Concluído", pdf: "assets/certificados/senai-excel-avancado.pdf" },
     ],
-    // url: link público do PDF (Google Drive, "qualquer pessoa com o link").
-    // Certificados com RG/CPF ficam sem link de propósito.
+    // pdf: arquivo do certificado hospedado no site (assets/certificados/).
+    // Os PDFs do SENAI estão com o número do RG coberto por tarja.
     achievements: [
-      { title: "Medalha de Prata", event: "OLITEF — Olimpíada do Tesouro Direto de Educação Financeira", year: "2025", medal: "silver", url: "https://drive.google.com/file/d/1NW7T-TiiHiVkomF179S99K454zVXdGD-/view" },
-      { title: "Medalha de Honra ao Mérito", event: "OBLI 2024.2", year: "2024", medal: "merit", url: "https://drive.google.com/file/d/1NMFg9DoRRK5o8UdKKTgziIBU15IDUA32/view" },
-      { title: "Certificado de Honra ao Mérito", event: "OBLI 2024.1", year: "2024", medal: "merit", url: "https://drive.google.com/file/d/1T0V9oH3sFDOf2ziL8tPA6jKZ55lwRrH_/view" },
+      { title: "Medalha de Prata", event: "OLITEF — Olimpíada do Tesouro Direto de Educação Financeira", year: "2025", medal: "silver", pdf: "assets/certificados/olitef-2025-medalha-prata.pdf" },
+      { title: "Menção Honrosa", event: "OBLI 2024.2 — Olimpíada Brasileira de Língua Inglesa", year: "2024", medal: "merit", pdf: "assets/certificados/obli-2024-2-honra-ao-merito.pdf" },
+      { title: "Menção Honrosa", event: "OBLI 2024.1 — Olimpíada Brasileira de Língua Inglesa", year: "2024", medal: "merit", pdf: "assets/certificados/obli-2024-1-honra-ao-merito.pdf" },
       { title: "Medalha de Bronze", event: "Olimpíada Canguru de Matemática", year: "2017", medal: "bronze" },
     ],
     certifications: [
-      { name: "Jornada Full Stack", issuer: "Hashtag Treinamentos", year: "2025", url: "https://drive.google.com/file/d/1fs1b5noqllbwhj9GC0OqSq5GCN9Zrq-d/view" },
-      { name: "Jornada Inteligência Artificial", issuer: "Hashtag Treinamentos", year: "2025", url: "https://drive.google.com/file/d/1cn5Q72wN_sljwr_eUwH1jZ60WeWp3IoD/view" },
-      { name: "Intensivão de Power BI", issuer: "Hashtag Treinamentos", year: "2025", url: "https://drive.google.com/file/d/1NDI8TUHLG4fvSP7MzHktg4i6vbDwPo0b/view" },
-      { name: "Inglês Proficiency (140 h)", issuer: "Wizard by Pearson", year: "2025", url: "https://drive.google.com/file/d/1Q4fevPFY1BNta8rThBzz5B97SVmgHnFO/view" },
-      { name: "Inglês Linguistic (140 h)", issuer: "Wizard by Pearson", year: "2025", url: "https://drive.google.com/file/d/1LGDPmvze4Fff1z3PLEgvqHx7_N8wb0z8/view" },
-      { name: "Excel Avançado (40 h)", issuer: "SENAI", year: "2025" },
-      { name: "Desvendando a Blockchain (20 h)", issuer: "SENAI", year: "2025" },
-      { name: "Excel Básico (20 h)", issuer: "SENAI", year: "2024" },
+      { name: "Jornada Full Stack", issuer: "Hashtag Treinamentos", year: "2025", pdf: "assets/certificados/hashtag-jornada-full-stack.pdf" },
+      { name: "Jornada Inteligência Artificial", issuer: "Hashtag Treinamentos", year: "2025", pdf: "assets/certificados/hashtag-jornada-ia.pdf" },
+      { name: "Intensivão de Power BI", issuer: "Hashtag Treinamentos", year: "2025", pdf: "assets/certificados/hashtag-intensivao-power-bi.pdf" },
+      { name: "Inglês Proficiency (140 h)", issuer: "Wizard by Pearson", year: "2025", pdf: "assets/certificados/wizard-ingles-proficiency.pdf" },
+      { name: "Inglês Linguistic (140 h)", issuer: "Wizard by Pearson", year: "2025", pdf: "assets/certificados/wizard-ingles-linguistic.pdf" },
+      { name: "Excel Avançado (40 h)", issuer: "SENAI", year: "2025", pdf: "assets/certificados/senai-excel-avancado.pdf" },
+      { name: "Desvendando a Blockchain (20 h)", issuer: "SENAI", year: "2025", pdf: "assets/certificados/senai-desvendando-blockchain.pdf" },
+      { name: "Excel Básico (20 h)", issuer: "SENAI", year: "2024", pdf: "assets/certificados/senai-excel-basico.pdf" },
     ],
     skills: {
       "Programação": ["Python", "JavaScript", "HTML", "CSS", "Lógica de programação"],

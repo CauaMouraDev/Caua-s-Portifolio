@@ -135,6 +135,14 @@
     renderContact();
   }
 
+  // Botões "Ver" e "Baixar PDF" de um certificado hospedado no site
+  function certButtons(pdf, label) {
+    const file = pdf.split("/").pop();
+    return `<a class="cert-link" href="${esc(pdf)}" target="_blank" rel="noopener" aria-label="Ver certificado ${esc(label)}">Ver ↗</a>` +
+      `<a class="cert-link cert-dl" href="${esc(pdf)}" download="${esc(file)}" aria-label="Baixar certificado ${esc(label)} em PDF">` +
+      `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Baixar PDF</a>`;
+  }
+
   function renderResume() {
     const r = CFG.resume;
     const p = CFG.profile;
@@ -167,14 +175,15 @@
         ${x.bullets?.length ? `<ul>${x.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
         ${x.tags?.length ? `<div class="chips">${x.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
       </li>`).join("");
-    const eduItem = (title, org, period, status) => `
+    const eduItem = (title, org, period, status, pdf) => `
       <li>
         <div class="tl-head"><span class="tl-role">${esc(title)}${statusBadge(status)}</span></div>
         <div class="tl-org">${esc(org)}</div>
         ${period ? `<div class="tl-period">${esc(period)}</div>` : ""}
+        ${pdf ? `<span class="cert-actions">${certButtons(pdf, title)}</span>` : ""}
       </li>`;
-    $("#cv-education").innerHTML = r.education.map((e) => eduItem(e.course, e.school, e.period, e.status)).join("");
-    $("#cv-courses").innerHTML = (r.courses || []).map((e) => eduItem(e.name, e.school, e.period, e.status)).join("");
+    $("#cv-education").innerHTML = r.education.map((e) => eduItem(e.course, e.school, e.period, e.status, e.pdf)).join("");
+    $("#cv-courses").innerHTML = (r.courses || []).map((e) => eduItem(e.name, e.school, e.period, e.status, e.pdf)).join("");
     if (!r.courses?.length) $("#cv-courses").previousElementSibling.hidden = true;
 
     const MEDAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l-2.5 6h-3z"/><circle cx="12" cy="15" r="6"/><path d="M12 12l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L11 14z"/></svg>';
@@ -183,7 +192,7 @@
         <span class="medal-icon">${MEDAL}</span>
         <div><strong>${esc(a.title)}</strong><span>${esc(a.event)}</span></div>
         <span class="medal-year mono">${esc(a.year || "")}</span>
-        ${a.url ? `<a class="cert-link medal-link" href="${esc(a.url)}" target="_blank" rel="noopener">Ver certificado ↗</a>` : ""}
+        ${a.pdf ? `<span class="cert-actions medal-link">${certButtons(a.pdf, a.title + " " + a.event)}</span>` : ""}
       </article>`).join("");
     if (!r.achievements?.length) $("#cv-achievements").previousElementSibling.hidden = true;
 
@@ -193,7 +202,7 @@
           <span class="cert-check" aria-hidden="true">✓</span>
           <span>${esc(c.name)}
           <small>${esc(c.issuer || "")}${c.year ? ` · ${esc(c.year)}` : ""}</small>
-          ${c.url ? `<a class="cert-link" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="Ver certificado ${esc(c.name)} (PDF)">Ver certificado ↗</a>` : ""}</span>
+          ${c.pdf ? `<span class="cert-actions">${certButtons(c.pdf, c.name)}</span>` : ""}</span>
         </li>`).join("");
     } else {
       $("#cv-cert-wrap").hidden = true;
