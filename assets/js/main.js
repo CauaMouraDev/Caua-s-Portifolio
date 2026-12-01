@@ -436,7 +436,7 @@
       ? `<div class="mini-lang" aria-hidden="true">${langs.slice(0, 6).map(([n, v]) =>
           `<span style="flex:${v / total} 1 0;background:${langColor(n)}"></span>`).join("")}</div>`
       : "";
-    const title = r.name.replace(/[-_]/g, " ");
+    const title = r.title || r.name.replace(/[-_]/g, " ");
     return `
       <article class="card project reveal">
         <div class="project-top">
@@ -487,11 +487,11 @@
     function draw() {
       let list = all.filter((r) =>
         (state.lang === "Todas" || r.language === state.lang) &&
-        (!state.q || `${r.name} ${r.description || ""} ${(r.topics || []).join(" ")}`.toLowerCase().includes(state.q))
+        (!state.q || `${r.name} ${r.title || ""} ${r.description || ""} ${(r.topics || []).join(" ")}`.toLowerCase().includes(state.q))
       );
       list.sort((a, b) =>
         state.sort === "stars" ? b.stars - a.stars || b.pushedAt.localeCompare(a.pushedAt)
-        : state.sort === "name" ? a.name.localeCompare(b.name)
+        : state.sort === "name" ? (a.title || a.name).localeCompare(b.title || b.name, "pt-BR")
         : b.pushedAt.localeCompare(a.pushedAt));
       const grid = $("#repo-grid");
       grid.innerHTML = list.length
@@ -536,7 +536,7 @@
       ...(CFG.contact.email ? [{ label: "Copiar e-mail", hint: "ação", run: () => navigator.clipboard?.writeText(CFG.contact.email).then(() => toast("E-mail copiado!")) }] : []),
       { label: "Conversar com o assistente de IA", hint: "página", run: () => (location.href = "/chat") },
       { label: "Abrir perfil no GitHub", hint: "link", run: () => open(CFG.contact.github, "_blank", "noopener") },
-      ...paletteRepos.map((r) => ({ label: r.name, hint: r.language || "repo", run: () => open(r.url, "_blank", "noopener") })),
+      ...paletteRepos.map((r) => ({ label: r.title || r.name, hint: r.language || "repo", run: () => open(r.url, "_blank", "noopener") })),
     ];
     function draw() {
       const q = input.value.trim().toLowerCase();
@@ -597,6 +597,7 @@
     safe(setupPalette, "paleta de comandos");
     try {
       const data = await GH.load(CFG.githubUser);
+      data.repos = GH.applyDetails(data.repos, CFG.projects?.details);
       const langs = GH.languageStats(data.repos.filter((r) => !r.fork));
       buildLangColors(langs);
       const act = GH.activityStats(data.calendar || []);

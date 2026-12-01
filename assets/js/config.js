@@ -136,8 +136,63 @@ window.PORTFOLIO_CONFIG = {
     // Se vazio, os destaques são escolhidos automaticamente (estrelas, forks, atividade).
     featured: [],
     // Repositórios que nunca devem aparecer
-    hidden: ["Caua-s-Portifolio"],
+    hidden: ["Caua-s-Portifolio", "Front"],
     // Quantos destaques mostrar
     featuredCount: 3,
+    // Título e descrição exibidos no portfólio para cada repositório.
+    // A descrição só é usada quando o repositório não tem descrição no GitHub;
+    // o título substitui o nome técnico do repositório nos cards.
+    details: {
+      "GS---Front-End": {
+        title: "ChuvAlerta — Global Solution",
+        description: "Landing page do ChuvAlerta, protótipo que mede a altura da água em ruas sujeitas a alagamento e alerta a população no local, mesmo sem internet. Inclui um simulador dos níveis de alerta. Global Solution 2026 da FIAP.",
+        topics: ["html", "css", "javascript", "arduino"],
+      },
+      "CP3---VinhariaAgnello": {
+        title: "Vinheria Agnello — Checkpoint 3",
+        description: "Página de uma vinheria online feita com HTML e CSS, explorando layout com Flexbox, pseudo-classes (:hover e :focus) e transformações CSS. Checkpoint da FIAP.",
+        topics: ["html", "css", "flexbox"],
+      },
+      "vinheria-agnello-checkpoint02": {
+        title: "Vinheria Agnello — Checkpoint 2",
+        description: "Cadastro de vinhos em JavaScript puro, com validação dos dados, alerta de estoque baixo, classificação por safra (jovem, amadurecido ou antigo) e resumo da sessão. Checkpoint da FIAP.",
+        topics: ["javascript", "html", "css"],
+      },
+      "FIAP--WEB-": {
+        title: "Aulas de Web e Front-End — FIAP",
+        description: "Exercícios das aulas de Front-End e Web na FIAP: HTML, CSS (pseudo-classes, transições, transformações e carrossel 3D) e JavaScript (funções, laços, listas e manipulação do DOM).",
+        topics: ["html", "css", "javascript", "dom"],
+      },
+      "FIAP---PythonClasses": {
+        title: "Aulas de Python — FIAP",
+        description: "Exercícios das aulas de Python na FIAP: lógica de programação, estruturas condicionais (incluindo match-case), laços de repetição e atividades dos checkpoints.",
+        topics: ["python", "logica-de-programacao"],
+      },
+      "FIAP---EdgeComputingAndComputerSystems": {
+        title: "Edge Computing com Arduino — FIAP",
+        description: "Projetos de Arduino em C++ das aulas de Edge Computing & Computer Systems: acionamento de LEDs por botão e sensor ultrassônico que mede distância e sinaliza com LEDs.",
+        topics: ["arduino", "cpp", "iot"],
+      },
+      "WebProject": {
+        title: "Mercado Online",
+        description: "Site de compras de produtos frescos com páginas de apresentação, login e compra. Feito com HTML, CSS, JavaScript e Bootstrap, com layout responsivo.",
+        topics: ["html", "css", "javascript", "bootstrap"],
+      },
+      "flutter_aval": {
+        title: "Flutter Quiz App",
+        description: "App de quiz em Flutter com splash screen, tela de login visual e perguntas de múltipla escolha com contador de acertos e erros. Usa rotas nomeadas e Firebase.",
+        topics: ["flutter", "dart", "firebase"],
+      },
+      "BiologyWorkPresentation": {
+        title: "Sustentabilidade, ODS e COP30",
+        description: "Apresentação em slides feita como página web para um trabalho de Biologia sobre sustentabilidade, os Objetivos de Desenvolvimento Sustentável (ODS) e a COP30.",
+        topics: ["html", "css", "javascript"],
+      },
+      "PythonMathClasses": {
+        title: "Estatística com Python",
+        description: "Exercícios de estatística com pandas e matplotlib: tabelas de frequência e gráficos de barras a partir de listas, de um CSV de cidades brasileiras e de uma planilha de vendas de pizza.",
+        topics: ["python", "pandas", "matplotlib"],
+      },
+    },
   },
 };

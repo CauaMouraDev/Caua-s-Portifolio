@@ -192,6 +192,22 @@
     };
   }
 
+  // Aplica título/descrição/tópicos definidos em config.projects.details.
+  // A descrição do GitHub tem prioridade; a do config só preenche o que falta.
+  function applyDetails(repos, details) {
+    const map = new Map(Object.entries(details || {}).map(([k, v]) => [k.toLowerCase(), v]));
+    return repos.map((r) => {
+      const d = map.get(r.name.toLowerCase());
+      if (!d) return r;
+      return {
+        ...r,
+        title: d.title || r.title,
+        description: (r.description && r.description.trim()) || d.description || null,
+        topics: r.topics?.length ? r.topics : d.topics || [],
+      };
+    });
+  }
+
   function rankProjects(repos, cfg) {
     const hidden = new Set((cfg.hidden || []).map((n) => n.toLowerCase()));
     const list = repos.filter(
@@ -219,5 +235,5 @@
     return { featured, rest, all: list };
   }
 
-  window.GitHubData = { load, languageStats, activityStats, rankProjects };
+  window.GitHubData = { load, languageStats, activityStats, rankProjects, applyDetails };
 })();
