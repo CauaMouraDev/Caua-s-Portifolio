@@ -608,3 +608,15 @@ kbd { font: 600 11px var(--font-mono); padding: 2px 5px; border-radius: 5px; bor
 .nav-links a.nav-ai { color: var(--accent); }
 .btn-ai { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
 .btn-ai svg { fill: none; stroke: var(--accent); }
+
+/* Links para os PDFs dos certificados */
+.cert-link {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 4px 10px; border-radius: 8px;
+  font: 600 12.5px var(--font-sans); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); width: fit-content;
+}
+.cert-link:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.medal { grid-template-columns: auto 1fr auto; }
+.medal-link { grid-column: 2 / -1; margin-top: 0; }
+.medal-merit .medal-icon { color: #1b4f9c; background: linear-gradient(135deg, #dbe9ff, #8db6f2); }
+@media print { .cert-link { display: none; } }

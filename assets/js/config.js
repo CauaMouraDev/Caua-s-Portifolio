@@ -101,17 +101,23 @@ window.PORTFOLIO_CONFIG = {
       { name: "Inglês Avançado", school: "Howzit", period: "Previsão: dez. 2026", status: "Cursando" },
       { name: "Excel Avançado", school: "SENAI", period: "abr. 2025", status: "Concluído" },
     ],
+    // url: link público do PDF (Google Drive, "qualquer pessoa com o link").
+    // Certificados com RG/CPF ficam sem link de propósito.
     achievements: [
-      { title: "Medalha de Prata", event: "OLITEF — Olimpíada do Tesouro Direto de Educação Financeira", year: "2025", medal: "silver" },
+      { title: "Medalha de Prata", event: "OLITEF — Olimpíada do Tesouro Direto de Educação Financeira", year: "2025", medal: "silver", url: "https://drive.google.com/file/d/1NW7T-TiiHiVkomF179S99K454zVXdGD-/view" },
+      { title: "Medalha de Honra ao Mérito", event: "OBLI 2024.2", year: "2024", medal: "merit", url: "https://drive.google.com/file/d/1NMFg9DoRRK5o8UdKKTgziIBU15IDUA32/view" },
+      { title: "Certificado de Honra ao Mérito", event: "OBLI 2024.1", year: "2024", medal: "merit", url: "https://drive.google.com/file/d/1T0V9oH3sFDOf2ziL8tPA6jKZ55lwRrH_/view" },
       { title: "Medalha de Bronze", event: "Olimpíada Canguru de Matemática", year: "2017", medal: "bronze" },
     ],
     certifications: [
-      { name: "Jornada Full Stack", issuer: "Hashtag Treinamentos" },
-      { name: "Jornada Inteligência Artificial", issuer: "Hashtag Treinamentos" },
-      { name: "Intensivo em Power BI", issuer: "Hashtag Treinamentos" },
-      { name: "Excel Avançado", issuer: "SENAI", year: "2025" },
-      { name: "Desvendando Blockchain", issuer: "SENAI" },
-      { name: "Proficiency English & Linguistic", issuer: "Certificados de proficiência" },
+      { name: "Jornada Full Stack", issuer: "Hashtag Treinamentos", year: "2025", url: "https://drive.google.com/file/d/1fs1b5noqllbwhj9GC0OqSq5GCN9Zrq-d/view" },
+      { name: "Jornada Inteligência Artificial", issuer: "Hashtag Treinamentos", year: "2025", url: "https://drive.google.com/file/d/1cn5Q72wN_sljwr_eUwH1jZ60WeWp3IoD/view" },
+      { name: "Intensivão de Power BI", issuer: "Hashtag Treinamentos", year: "2025", url: "https://drive.google.com/file/d/1NDI8TUHLG4fvSP7MzHktg4i6vbDwPo0b/view" },
+      { name: "Inglês Proficiency (140 h)", issuer: "Wizard by Pearson", year: "2025", url: "https://drive.google.com/file/d/1Q4fevPFY1BNta8rThBzz5B97SVmgHnFO/view" },
+      { name: "Inglês Linguistic (140 h)", issuer: "Wizard by Pearson", year: "2025", url: "https://drive.google.com/file/d/1LGDPmvze4Fff1z3PLEgvqHx7_N8wb0z8/view" },
+      { name: "Excel Avançado (40 h)", issuer: "SENAI", year: "2025" },
+      { name: "Desvendando a Blockchain (20 h)", issuer: "SENAI", year: "2025" },
+      { name: "Excel Básico (20 h)", issuer: "SENAI", year: "2024" },
     ],
     skills: {
       "Programação": ["Python", "JavaScript", "HTML", "CSS", "Lógica de programação"],

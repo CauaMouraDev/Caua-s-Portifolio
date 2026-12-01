@@ -183,6 +183,7 @@
         <span class="medal-icon">${MEDAL}</span>
         <div><strong>${esc(a.title)}</strong><span>${esc(a.event)}</span></div>
         <span class="medal-year mono">${esc(a.year || "")}</span>
+        ${a.url ? `<a class="cert-link medal-link" href="${esc(a.url)}" target="_blank" rel="noopener">Ver certificado ↗</a>` : ""}
       </article>`).join("");
     if (!r.achievements?.length) $("#cv-achievements").previousElementSibling.hidden = true;
 
@@ -190,8 +191,9 @@
       $("#cv-certs").innerHTML = r.certifications.map((c) => `
         <li>
           <span class="cert-check" aria-hidden="true">✓</span>
-          <span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}
-          <small>${esc(c.issuer || "")}${c.year ? ` · ${esc(c.year)}` : ""}</small></span>
+          <span>${esc(c.name)}
+          <small>${esc(c.issuer || "")}${c.year ? ` · ${esc(c.year)}` : ""}</small>
+          ${c.url ? `<a class="cert-link" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="Ver certificado ${esc(c.name)} (PDF)">Ver certificado ↗</a>` : ""}</span>
         </li>`).join("");
     } else {
       $("#cv-cert-wrap").hidden = true;
