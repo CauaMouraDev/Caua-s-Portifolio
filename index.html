@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261201c" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209a" />
   <script>
     // Aplica o tema salvo antes de renderizar (evita "piscar")
     document.documentElement.classList.add("js");
@@ -115,6 +115,10 @@
           <h3 class="card-title">No GitHub desde</h3>
           <p class="big-number" id="since-year">—</p>
           <p class="muted" id="since-text"></p>
+        </article>
+        <article class="card card-goals reveal">
+          <h3 class="card-title">Próximos passos</h3>
+          <ul class="goals" id="goals"></ul>
         </article>
       </div>
     </section>
@@ -254,6 +258,10 @@
             <ul class="lang-levels" id="cv-languages"></ul>
           </div>
           <div class="card">
+            <h3 class="card-title">Objetivos futuros</h3>
+            <ul class="pref-list" id="cv-goals"></ul>
+          </div>
+          <div class="card">
             <h3 class="card-title">Disponibilidade</h3>
             <ul class="pref-list" id="cv-prefs"></ul>
           </div>
@@ -292,8 +300,8 @@
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=20261201c"></script>
-  <script src="assets/js/github.js?v=20261201c"></script>
-  <script src="assets/js/main.js?v=20261201c"></script>
+  <script src="assets/js/config.js?v=20261209a"></script>
+  <script src="assets/js/github.js?v=20261209a"></script>
+  <script src="assets/js/main.js?v=20261209a"></script>
 </body>
 </html>

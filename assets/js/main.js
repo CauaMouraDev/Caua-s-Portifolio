@@ -216,6 +216,24 @@
           ? `<span class="meter" role="img" aria-label="nível ${l.score} de 4">${[1, 2, 3, 4].map((i) => `<i class="${i <= l.score ? "on" : ""}"></i>`).join("")}</span>`
           : ""}</span>
       </li>`).join("");
+    const goals = r.futureGoals || [];
+    const GOAL_ICON = {
+      globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+      fintech: '<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/><path d="M14 7l3-3 3 3M17 4v7"/></svg>',
+      rocket: '<svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c1-4 4.5-8 12-9-1 7.5-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg>',
+    };
+    if (goals.length) {
+      $("#goals").innerHTML = goals.map((g) => `
+        <li>
+          <span class="goal-icon" aria-hidden="true">${GOAL_ICON[g.icon] || GOAL_ICON.rocket}</span>
+          <span><strong>${esc(g.title)}</strong>${esc(g.text)}</span>
+        </li>`).join("");
+      $("#cv-goals").innerHTML = goals.map((g) => `<li>${esc(g.title)}</li>`).join("");
+    } else {
+      $("#goals").closest(".card").hidden = true;
+      $("#cv-goals").closest(".card").hidden = true;
+    }
+
     const prefs = $("#cv-prefs");
     if (r.preferences?.length) prefs.innerHTML = r.preferences.map((x) => `<li>${esc(x)}</li>`).join("");
     else prefs.closest(".card").hidden = true;

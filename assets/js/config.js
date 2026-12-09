@@ -132,6 +132,24 @@ window.PORTFOLIO_CONFIG = {
       { name: "Inglês", level: "Avançado", score: 3 },
       { name: "Espanhol", level: "Básico", score: 1 },
     ],
+    // Objetivos de médio e longo prazo (aparecem em "Sobre" e no currículo)
+    futureGoals: [
+      {
+        icon: "globe",
+        title: "Estágio e pós-graduação no exterior",
+        text: "Viver uma experiência internacional, com estágio e pós-graduação fora do Brasil, para aprofundar a formação em tecnologia.",
+      },
+      {
+        icon: "fintech",
+        title: "Criar uma fintech",
+        text: "Unir tecnologia, inteligência artificial e finanças em uma empresa que torne serviços financeiros mais simples e acessíveis.",
+      },
+      {
+        icon: "rocket",
+        title: "Empreender",
+        text: "Transformar ideias em negócios próprios, liderando projetos do produto à execução.",
+      },
+    ],
     preferences: [
       "Preferência pela região de São Paulo – SP",
       "Aceito trabalhar em cidades próximas",
