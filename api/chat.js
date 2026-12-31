@@ -4,7 +4,7 @@
  *
  * Variáveis de ambiente (configuradas no painel da Vercel, nunca no código):
  *  - GROQ_API_KEY  (obrigatória)
- *  - GROQ_MODEL    (opcional; padrão: llama-3.3-70b-versatile, com fallback)
+ *  - GROQ_MODEL    (opcional; padrão: openai/gpt-oss-120b, com fallback)
  *
  * Resposta: stream NDJSON, uma linha por evento:
  *  {"t":"text","v":"..."} | {"t":"contact",...} | {"t":"error","v":"..."} | {"t":"done"}
@@ -12,7 +12,15 @@
 import { buildSystemPrompt, contactTool, contactInfo } from "../lib/assistant-context.js";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODELS = [process.env.GROQ_MODEL, "llama-3.3-70b-versatile", "openai/gpt-oss-120b"].filter(
+// Cada modelo tem seu próprio limite no plano gratuito da Groq; se um estiver
+// no limite (429) ou indisponível, tenta o próximo.
+const MODELS = [
+  process.env.GROQ_MODEL,
+  "openai/gpt-oss-120b",
+  "llama-3.3-70b-versatile",
+  "openai/gpt-oss-20b",
+  "llama-3.1-8b-instant",
+].filter(
   (m, i, a) => m && a.indexOf(m) === i
 );
 const MAX_MESSAGES = 24;
@@ -77,7 +85,7 @@ async function streamCompletion({ key, model, messages, onText }) {
       tools: TOOLS,
       tool_choice: "auto",
       temperature: 0.5,
-      max_tokens: 1500,
+      max_tokens: 800,
       stream: true,
     }),
     signal: AbortSignal.timeout(50_000),
@@ -119,7 +127,7 @@ async function streamCompletion({ key, model, messages, onText }) {
   return { toolCalls: toolCalls.filter(Boolean), finish };
 }
 
-/** Tenta os modelos em ordem, caso um tenha sido descontinuado. */
+/** Tenta os modelos em ordem, se um estiver no limite ou indisponível. */
 async function completion(opts) {
   let lastErr;
   for (const model of MODELS) {
@@ -128,7 +136,9 @@ async function completion(opts) {
     } catch (err) {
       lastErr = err;
       const modelGone = (err.status === 404 || err.status === 400) && /model/i.test(`${err.code} ${err.message}`);
-      if (!modelGone || opts.sentText()) throw err;
+      const retryable = modelGone || err.status === 429 || err.status === 503;
+      if (!retryable || opts.sentText()) throw err;
+      console.warn(`[chat] ${model} indisponível (${err.status}), tentando o próximo`);
     }
   }
   throw lastErr;
