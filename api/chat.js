@@ -1,26 +1,30 @@
 /**
  * Função serverless da Vercel: POST /api/chat
- * Assistente de IA do portfólio, via Vercel AI Gateway (endpoint compatível
- * com a API de Mensagens da Anthropic) usando o SDK oficial da Anthropic.
+ * Assistente de IA do portfólio, usando a API da Groq (compatível com OpenAI).
  *
- * Autenticação no AI Gateway:
- *  - Na Vercel, usa o token OIDC do deploy automaticamente (nada a configurar).
- *  - Fora da Vercel (ou se preferir), defina AI_GATEWAY_API_KEY.
- * Variáveis opcionais:
- *  - AI_GATEWAY_MODEL  (padrão: anthropic/claude-opus-5.5)
- *  - AI_EFFORT         (padrão: low — respostas de chat rápidas e baratas)
+ * Variáveis de ambiente (configuradas no painel da Vercel, nunca no código):
+ *  - GROQ_API_KEY  (obrigatória)
+ *  - GROQ_MODEL    (opcional; padrão: llama-3.3-70b-versatile, com fallback)
  *
  * Resposta: stream NDJSON, uma linha por evento:
  *  {"t":"text","v":"..."} | {"t":"contact",...} | {"t":"error","v":"..."} | {"t":"done"}
  */
-import Anthropic from "@anthropic-ai/sdk";
 import { buildSystemPrompt, contactTool, contactInfo } from "../lib/assistant-context.js";
 
-const MODEL = process.env.AI_GATEWAY_MODEL || "anthropic/claude-opus-5.5";
-const EFFORT = process.env.AI_EFFORT || "low";
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const MODELS = [process.env.GROQ_MODEL, "llama-3.3-70b-versatile", "openai/gpt-oss-120b"].filter(
+  (m, i, a) => m && a.indexOf(m) === i
+);
 const MAX_MESSAGES = 24;
 const MAX_CHARS_PER_MESSAGE = 2000;
 const MAX_TOTAL_CHARS = 20000;
+
+const TOOLS = [
+  {
+    type: "function",
+    function: { name: contactTool.name, description: contactTool.description, parameters: contactTool.input_schema },
+  },
+];
 
 // Limite simples por IP (por instância da função): 20 mensagens a cada 10 min
 const RATE = { windowMs: 10 * 60 * 1000, max: 20 };
@@ -41,7 +45,6 @@ function sanitizeHistory(raw) {
     .map((m) => ({ role: m.role, content: m.content.trim().slice(0, MAX_CHARS_PER_MESSAGE) }))
     .filter((m) => m.content)
     .slice(-MAX_MESSAGES);
-  // Deve começar com user, alternar papéis e terminar com user
   while (msgs.length && msgs[0].role !== "user") msgs.shift();
   const merged = [];
   for (const m of msgs) {
@@ -55,13 +58,80 @@ function sanitizeHistory(raw) {
   return merged;
 }
 
-function gatewayCredential(req) {
-  return (
-    process.env.AI_GATEWAY_API_KEY ||
-    req.headers["x-vercel-oidc-token"] ||
-    process.env.VERCEL_OIDC_TOKEN ||
-    ""
-  );
+class GroqError extends Error {
+  constructor(status, code, message) {
+    super(message || code);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+/** Uma chamada em streaming; repassa texto via onText e devolve as chamadas de ferramenta. */
+async function streamCompletion({ key, model, messages, onText }) {
+  const resp = await fetch(GROQ_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model,
+      messages,
+      tools: TOOLS,
+      tool_choice: "auto",
+      temperature: 0.5,
+      max_tokens: 1500,
+      stream: true,
+    }),
+    signal: AbortSignal.timeout(50_000),
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new GroqError(resp.status, err?.error?.code || err?.error?.type || "", err?.error?.message);
+  }
+
+  const toolCalls = [];
+  let finish = null;
+  const decoder = new TextDecoder();
+  let buf = "";
+  for await (const chunk of resp.body) {
+    buf += decoder.decode(chunk, { stream: true });
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim();
+      buf = buf.slice(nl + 1);
+      if (!line.startsWith("data:")) continue;
+      const data = line.slice(5).trim();
+      if (data === "[DONE]") continue;
+      let evt;
+      try { evt = JSON.parse(data); } catch { continue; }
+      if (evt.error) throw new GroqError(500, evt.error.code || "stream_error", evt.error.message);
+      const choice = evt.choices?.[0];
+      if (!choice) continue;
+      const d = choice.delta || {};
+      if (d.content) onText(d.content);
+      for (const tc of d.tool_calls || []) {
+        const slot = (toolCalls[tc.index ?? 0] ||= { id: "", name: "", args: "" });
+        if (tc.id) slot.id = tc.id;
+        if (tc.function?.name) slot.name += tc.function.name;
+        if (tc.function?.arguments) slot.args += tc.function.arguments;
+      }
+      if (choice.finish_reason) finish = choice.finish_reason;
+    }
+  }
+  return { toolCalls: toolCalls.filter(Boolean), finish };
+}
+
+/** Tenta os modelos em ordem, caso um tenha sido descontinuado. */
+async function completion(opts) {
+  let lastErr;
+  for (const model of MODELS) {
+    try {
+      return await streamCompletion({ ...opts, model });
+    } catch (err) {
+      lastErr = err;
+      const modelGone = (err.status === 404 || err.status === 400) && /model/i.test(`${err.code} ${err.message}`);
+      if (!modelGone || opts.sentText()) throw err;
+    }
+  }
+  throw lastErr;
 }
 
 export default async function handler(req, res) {
@@ -89,82 +159,62 @@ export default async function handler(req, res) {
   const messages = sanitizeHistory(body?.messages);
   if (!messages) return res.status(400).json({ error: "Conversa inválida ou longa demais." });
 
-  const credential = gatewayCredential(req);
-  if (!credential) {
-    return res.status(503).json({ error: "O assistente ainda não foi configurado (AI Gateway sem credencial)." });
-  }
+  const key = process.env.GROQ_API_KEY;
+  if (!key) return res.status(503).json({ error: "O assistente ainda não foi configurado (falta GROQ_API_KEY)." });
 
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Accel-Buffering", "no");
   const send = (obj) => res.write(JSON.stringify(obj) + "\n");
-
-  const client = new Anthropic({
-    apiKey: credential,
-    baseURL: process.env.AI_GATEWAY_BASE_URL || "https://ai-gateway.vercel.sh",
-    maxRetries: 1,
-    timeout: 60_000,
-  });
+  let sent = false;
+  const onText = (v) => { sent = true; send({ t: "text", v }); };
 
   try {
     const system = await buildSystemPrompt();
-    const convo = [...messages];
+    const convo = [{ role: "system", content: system }, ...messages];
     // No máximo 2 rodadas: resposta (+ ferramenta) e a continuação após a ferramenta
     for (let round = 0; round < 2; round++) {
-      const stream = client.messages.stream({
-        model: MODEL,
-        max_tokens: 8000,
-        system,
-        messages: convo,
-        tools: [contactTool],
-        output_config: { effort: EFFORT },
+      const { toolCalls } = await completion({ key, messages: convo, onText, sentText: () => sent });
+      if (!toolCalls.length) break;
+
+      convo.push({
+        role: "assistant",
+        content: null,
+        tool_calls: toolCalls.map((tc, i) => ({
+          id: tc.id || `call_${i}`,
+          type: "function",
+          function: { name: tc.name, arguments: tc.args || "{}" },
+        })),
       });
-      for await (const event of stream) {
-        if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-          send({ t: "text", v: event.delta.text });
-        }
-      }
-      const final = await stream.finalMessage();
-
-      if (final.stop_reason === "refusal") {
-        send({ t: "text", v: "\n\nNão consigo ajudar com esse pedido. Posso falar sobre a experiência, os projetos ou preparar um contato com o Cauã." });
-        break;
-      }
-      if (final.stop_reason !== "tool_use") break;
-
-      const toolUses = final.content.filter((b) => b.type === "tool_use");
-      const results = [];
-      for (const tu of toolUses) {
-        if (tu.name === contactTool.name && tu.input && typeof tu.input.assunto === "string" && typeof tu.input.mensagem === "string") {
+      toolCalls.forEach((tc, i) => {
+        const input = safeJSON(tc.args) || {};
+        let content;
+        if (tc.name === contactTool.name && typeof input.assunto === "string" && typeof input.mensagem === "string") {
           send({
             t: "contact",
-            assunto: tu.input.assunto.slice(0, 200),
-            mensagem: tu.input.mensagem.slice(0, 3000),
-            nome: typeof tu.input.nome === "string" ? tu.input.nome.slice(0, 120) : "",
-            empresa: typeof tu.input.empresa === "string" ? tu.input.empresa.slice(0, 120) : "",
+            assunto: input.assunto.slice(0, 200),
+            mensagem: input.mensagem.slice(0, 3000),
+            nome: typeof input.nome === "string" ? input.nome.slice(0, 120) : "",
+            empresa: typeof input.empresa === "string" ? input.empresa.slice(0, 120) : "",
             ...contactInfo(),
           });
-          results.push({ type: "tool_result", tool_use_id: tu.id, content: "Cartão de contato exibido ao visitante, com botões para enviar por e-mail, copiar a mensagem e abrir o LinkedIn." });
+          content = "Cartão de contato exibido ao visitante, com botões para enviar por e-mail, copiar a mensagem e abrir o LinkedIn. Agora responda em uma ou duas frases curtas, sem repetir a mensagem.";
         } else {
-          results.push({ type: "tool_result", tool_use_id: tu.id, content: "Entrada inválida: informe assunto e mensagem.", is_error: true });
+          content = "Entrada inválida: informe assunto e mensagem.";
         }
-      }
-      convo.push({ role: "assistant", content: final.content });
-      convo.push({ role: "user", content: results });
+        convo.push({ role: "tool", tool_call_id: tc.id || `call_${i}`, content });
+      });
     }
     send({ t: "done" });
   } catch (err) {
-    console.error("[chat] erro:", err?.status, err?.message);
+    console.error("[chat] erro:", err?.status, err?.code, err?.message);
     const status = err?.status;
     const msg =
       status === 429 ? "O assistente está recebendo muitas perguntas agora. Tente de novo em instantes."
       : status === 401 || status === 403 ? "O assistente está sem acesso ao serviço de IA no momento."
-      : status === 402 ? "O assistente atingiu o limite de uso no momento."
       : "Não consegui responder agora. Tente novamente em instantes.";
-    // Código técnico do erro (ajuda a diagnosticar; não é exibido ao visitante)
-    const code = err?.error?.error?.type || err?.error?.type || err?.name || "";
-    send({ t: "error", v: msg, code: status ? `${status} ${code}`.trim() : code });
+    send({ t: "error", v: msg, code: status ? `${status} ${err.code || ""}`.trim() : err?.name || "" });
   } finally {
     res.end();
   }

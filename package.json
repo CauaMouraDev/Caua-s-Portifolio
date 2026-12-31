@@ -2,15 +2,12 @@
   "name": "caua-portfolio",
   "private": true,
   "type": "module",
-  "description": "Portfólio de Cauã Moura — site estático + função serverless na Vercel",
+  "description": "Portfólio de Cauã Moura — site estático + funções serverless na Vercel (IA via Groq)",
   "scripts": {
     "dev": "vercel dev",
     "data": "node scripts/fetch-github-data.mjs"
   },
   "engines": {
     "node": ">=18"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0"
   }
 }
