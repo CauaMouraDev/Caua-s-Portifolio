@@ -235,12 +235,15 @@
     $("#welcome").hidden = false;
     input.focus();
   });
-  $("#theme-toggle").addEventListener("click", () => {
+  $("#theme-toggle").addEventListener("click", (e) => {
     const root = document.documentElement;
     const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     const next = cur === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch {}
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch {}
+    };
+    window.withThemeTransition ? window.withThemeTransition(e.currentTarget, apply) : apply();
   });
 
   /* ---------- Lateral com dados do config ---------- */

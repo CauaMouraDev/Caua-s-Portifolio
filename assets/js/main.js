@@ -82,13 +82,17 @@
   }
 
   /* ---------------- Tema ---------------- */
-  $("#theme-toggle").addEventListener("click", () => {
+  $("#theme-toggle").addEventListener("click", (e) => {
     const root = document.documentElement;
     const current = root.dataset.theme ||
       (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     const next = current === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch {}
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch {}
+    };
+    // Revelação circular (motion.js), se disponível
+    window.withThemeTransition ? window.withThemeTransition(e.currentTarget, apply) : apply();
   });
 
   /* ---------------- Conteúdo estático (config) ---------------- */
